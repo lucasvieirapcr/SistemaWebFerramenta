@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Inicial</title>
+    <link rel="stylesheet" href="../static/react/static/css/style.css">
+    <link rel="icon" href="https://www.assefaz.org.br/assefaz/2022/assets/img/favicon.ico">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <img src="../static/react/static/media/logo-at.png" alt="GEAP Saúde Logo">
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="assefaz" class="nav-link">Coleta de Planos da ASSEFAZ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="cep" class="nav-link">Automação de Ceps</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about" class="nav-link">Sobre</a>
+                </li>
+            </ul>
+        </div>
+        <div class="linha">
+            <div class="gap-banner">
+                <div class="central">
+                    <span class="gap-logo">GAP</span>
+                    <span class="gap-title">GERÊNCIA DE ADESÕES E PRODUTOS <div class="space">  </div></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+
+
+
+    <div class="container-index">
+        <h2>GAP</h2>
+        <h1>GERÊNCIA DE ADESÕES E PRODUTOS</h1>
+        <p>
+            Responsável por planejar, supervisionar e executar atividades estratégicas e operacionais voltadas à gestão de produtos, planos de saúde e convênios. Sua atuação abrange desde
+            estudos de inteligência de mercado para captação de novos beneficiários e patrocinadoras até o acompanhamento do desempenho de produtos, planos e carteiras por patrocinadora. Além disso, a GAP desenvolve funcionalidades sistêmicas inovadoras para expandir a carteira de beneficiários, define estratégias eficazes para captação e adesão, e supervisiona padrões de relacionamento e atendimento. Também 
+            gerencia diretrizes e recursos voltados à qualidade cadastral, garantindo conformidade com as obrigações regulatórias junto à ANS (Agência Nacional de Saúde Suplementar)
+        </p>
+        <br><br><br>
+
+        <h2>Por que Automação e Web Scraping são Essenciais para a GAP ?</h2>
+
+        <p>Automação e Web Scraping são essenciais para a GAP porque capacitam o setor a tomar decisões estratégicas com base em <strong>evidências concretas</strong>, e não em suposições. As automações já desenvolvidas são a prova prática de como transformamos dados brutos em inteligência competitiva e oportunidades reais de crescimento.</p>
+
+        <div class="section">
+            <h2>1. Para Entender o Cenário Competitivo (O que os outros estão fazendo?)</h2>
+            <p>A automação que extrai dados da rede credenciada da <strong>Assefaz</strong> nos permite fazer uma análise competitiva real e detalhada. Antes, podíamos apenas supor onde nossa rede era melhor ou pior. Agora, podemos <strong>provar com dados</strong>. Isso é essencial porque nos dá poder para:</p>
+            <ul>
+                <li>
+                    <strong>Criar argumentos de venda sólidos</strong>
+                    Apresentar dados comparativos concretos para novas patrocinadoras, demonstrando a superioridade da nossa rede em locais estratégicos.
+                </li>
+                <li>
+                    <strong>Direcionar o credenciamento</strong>
+                    Identificar e focar em credenciar novos parceiros exatamente onde o concorrente é mais forte, eliminando nossas fraquezas.
+                </li>
+                <li>
+                    <strong>Ajustar nossos produtos</strong>
+                    Analisar a cobertura da concorrência para garantir que nossos planos sejam sempre mais atrativos e competitivos no mercado.
+                </li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>2. Para Mapear Nossas Forças e Oportunidades (Onde nós estamos e para onde podemos ir?)</h2>
+            <p>A extração e análise de <strong>CEPs</strong> transforma nossa base de beneficiários de uma simples lista em um <strong>mapa estratégico</strong>. Ao cruzar onde nossos beneficiários estão com o universo de CEPs de uma região, nós conseguimos identificar com precisão:</p>
+            <ul>
+                <li>
+                    <strong>Nossas áreas de maior concentração</strong>
+                    Entender onde já somos fortes para garantir a qualidade do atendimento e fortalecer o relacionamento com os beneficiários.
+                </li>
+                <li>
+                    <strong>Regiões com potencial de crescimento</strong>
+                    Identificar "oceanos azuis": locais com enorme potencial de expansão onde nossa presença ainda é pequena.
+                </li>
+                <li>
+                    <strong>Lançar campanhas de adesão focadas</strong>
+                    Otimizar o investimento em marketing, direcionando os esforços para locais com maior probabilidade de conversão e aumentando o retorno.
+                </li>
+            </ul>
+        </div>
+        
+        <div class="conclusion">
+            <h2>A Combinação que Gera Poder Estratégico</h2>
+            <p><strong><em>"Em qual cidade o nosso concorrente é forte, mas nós também temos uma boa rede e, segundo a análise de CEPs, ainda temos pouquíssimos beneficiários?"</em></strong></p>
+            <p>Essa é a resposta que direciona uma campanha de expansão bem-sucedida. Portanto, Automação e Web Scraping não são apenas ferramentas de eficiência. Para a GAP, são <strong>instrumentos essenciais de inteligência e estratégia</strong>, que nos permitem competir de forma mais inteligente, crescer de forma direcionada e fortalecer nossa posição no mercado.</p>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('scraping-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+            const logOutput = document.getElementById('log-output');
+            const downloadContainer = document.getElementById('download-container');
+            const downloadLink = document.getElementById('download-link');
+            const startButton = document.getElementById('start-button');
+
+            logOutput.textContent = 'Iniciando a coleta... Isso pode levar vários minutos, por favor, aguarde.';
+            downloadContainer.classList.add('hidden');
+            startButton.disabled = true;
+            startButton.textContent = 'Coletando...';
+
+            fetch('/start-scraping', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                logOutput.textContent = data.log;
+                if (data.filename) {
+                    downloadLink.href = `/download/${data.filename}`;
+                    downloadLink.textContent = `Clique aqui para baixar: ${data.filename}`;
+                    downloadContainer.classList.remove('hidden');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                logOutput.textContent = 'Ocorreu um erro durante a coleta. Verifique o console do servidor para mais detalhes.';
+            })
+            .finally(() => {
+                startButton.disabled = false;
+                startButton.textContent = 'Iniciar Coleta';
+            });
+        });
+    </script>
+</body>
+</html>

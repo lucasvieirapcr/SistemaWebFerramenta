@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre as ferramentas</title>
+    <link rel="stylesheet" href="../static/react/static/css/style.css">
+    <link rel="icon" href="https://www.assefaz.org.br/assefaz/2022/assets/img/favicon.ico">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <img src="../static/react/static/media/logo-at.png" alt="GEAP Saúde Logo">
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="assefaz" class="nav-link">Coleta de Planos da ASSEFAZ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="cep" class="nav-link">Automação de Ceps</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about" class="nav-link active">Sobre</a>
+                </li>
+            </ul>
+        </div>
+        <div class="linha">
+            <div class="gap-banner">
+                <div class="central">
+                    <span class="gap-logo">GAP</span>
+                    <span class="gap-title">GERÊNCIA DE ADESÕES E PRODUTOS <div class="space">  </div></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Web-Scraping e Automações</h1>
+        <p class="about-text">
+            Este site vai servir para concentrar em um só lugar, todas as automações da <strong>GAP</strong> em um só lugar para facilitar o acesso à elas e deixar de forma mais simples a extração dos dados.
+        </p>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
+        
+        <h3>01. Extração de dados da ASSEFAZ</h3>
+        <p class="about-text">
+            Essa automação serve para extrair os dados da rede credenciada de uma forma rápida e confiável.
+        </p>
+        <p>
+            Plano<br/>
+            Nome do Hospital<br/>
+            CNPJ do hospital<br/>
+            Endereço Completo<br/>
+            Bairro<br/>
+            Estado<br/>
+            CEP<br/>
+            Telefone
+            <br/> <br/>
+            <strong>Após a extração dos dados, você consegue baixar uma planilha com essas informações</strong>
+        </p>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
+
+        <h3>02. Automações de CEPs</h3>
+        <p class="about-text">
+            Essa automação extrai os CEPs de determinado UF, depois faz uma consulta no databricks e cruza os CEPs com os nossos beneficiários ativos e volta um arquivo Excel com as duas consultas juntas.
+        </p>
+        <p>
+            CEP<br/>
+            UFRESIDENCIA<br/>
+            Bairro<br/>
+            Cidade Estado<br/>
+
+            <strong>Após a automação, você consegue baixar uma planilha com essas informações</strong>
+        </p>
+    </div>
+
+</body>
+</html>

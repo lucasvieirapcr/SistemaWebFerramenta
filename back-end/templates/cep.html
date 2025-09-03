@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automação de CEPs</title>
+    <link rel="stylesheet" href="../static/react/static/css/style.css">
+</head>
+<body>
+
+ 
+<nav class="navbar">
+        <div class="nav-container">
+            <a href="../static/react/static/media/logo-at.png" class="nav-logo">
+                <img src="../static/react/static/media/logo-at.png" alt="GEAP Saúde Logo">
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="assefaz" class="nav-link">Coleta de Planos da ASSEFAZ</a>
+                </li>
+                <li class="nav-item">
+                    <a href="cep" class="nav-link active">Automação de Ceps</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about" class="nav-link">Sobre</a>
+                </li>
+            </ul>
+        </div>
+        <div class="linha">
+            <div class="gap-banner">
+                <div class="central">
+                    <span class="gap-logo">GAP</span>
+                    <span class="gap-title">GERÊNCIA DE ADESÕES E PRODUTOS <div class="space">  </div></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+<div class="container">
+    <a href="/" class="nav-logo">
+                <img src="../static/react/static/media/Logo Geap-01.png" alt="GEAP Saúde Logo">
+    </a>
+    <h1>Automação de Consulta de Bairros por CEP</h1>
+    <p>Esta ferramenta consulta os beneficiários de uma UF, busca os bairros correspondentes e gera uma planilha consolidada.</p>
+
+    <form id="cep-form">
+        <div class="form-group">
+            <label for="uf-select">Selecione a UF</label>
+            <select id="uf-select" name="uf" required>
+                <option value="" selected disabled>Escolha uma opção...</option>
+                {% for uf in ufs_data.keys() %}
+                    <option value="{{ uf }}">{{ uf }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="paginas-input">Número de Páginas para Scraping</label>
+            <input type="number" id="paginas-input" name="paginas" value="1" min="1" required>
+            <small>O número de páginas será preenchido automaticamente ao selecionar a UF.</small>
+        </div>
+        
+        <button type="submit" id="executar-btn">Executar Automação</button>
+    </form>
+
+    <div id="log-container">
+        <h2>Log de Execução</h2>
+        <pre id="log-output">Aguardando início da automação...</pre>
+    </div>
+
+    <div id="download-container" class="hidden">
+
+    </div>
+</div>
+
+<script>
+
+    const ufsData = JSON.parse('{{ ufs_data | tojson | safe }}');
+
+    const ufSelect = document.getElementById('uf-select');
+    const paginasInput = document.getElementById('paginas-input');
+    const cepForm = document.getElementById('cep-form');
+    const executarBtn = document.getElementById('executar-btn');
+    const logOutput = document.getElementById('log-output');
+    const downloadContainer = document.getElementById('download-container');
+
+
+    ufSelect.addEventListener('change', function() {
+        const selectedUf = this.value;
+        if (ufsData[selectedUf]) {
+            paginasInput.value = ufsData[selectedUf];
+        }
+    });
+
+ 
+    cepForm.addEventListener('submit', function(event) {
+        event.preventDefault(); 
+
+
+        logOutput.textContent = 'Iniciando automação... Por favor, aguarde.\nIsso pode levar vários minutos.';
+        downloadContainer.innerHTML = '';
+        downloadContainer.classList.add('hidden'); 
+        executarBtn.disabled = true;
+        executarBtn.textContent = 'Executando...';
+
+        const formData = new FormData(cepForm);
+
+
+        fetch('/start-cep-automation', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            logOutput.textContent = data.log;
+
+            if (data.filename) {
+                const downloadLink = document.createElement('a');
+                downloadLink.href = '/download/' + data.filename;
+                downloadLink.textContent = `Download: ${data.filename}`;
+                downloadLink.id = 'download-link'; // Usa o ID do CSS para estilo
+
+                downloadContainer.innerHTML = ''; 
+                downloadContainer.appendChild(downloadLink);
+                downloadContainer.classList.remove('hidden'); // Mostra o container
+            }
+        })
+        .catch(error => {
+            logOutput.textContent = 'Ocorreu um erro de rede ou na execução do script:\n' + error;
+        })
+        .finally(() => {
+            executarBtn.disabled = false;
+            executarBtn.textContent = 'Executar Automação';
+        });
+    });
+</script>
+
+</body>
+</html>
